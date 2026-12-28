@@ -14,7 +14,8 @@
 ## Start it
 
 1. Download `EncoreAutoClicker.exe` from the [download page](../../releases).
-2. Double-click it.
+2. Move it into a new folder of its own. In Downloads, it lies next to files from everywhere.
+3. Double-click it.
 
 Windows will probably say **"Windows protected your PC"**. It says that about new apps that are not signed, and this app is not signed. If you trust the app, click **More info** and then **Run anyway**. The next part helps you decide.
 
@@ -30,9 +31,10 @@ It works with your mouse and your keyboard, so that is a fair question.
 - It does not use the internet.
 - It saves your choices and your last recording in `%APPDATA%\Autoclicker`, and nothing else, except the recordings that you save yourself. The folder still has the old name of the app.
 - It does not ask for administrator rights.
+- It takes the parts of Windows that it needs only from the Windows folder, not from files that lie next to it. This is new in version 1.2.1.
 - You can read all the code on this page, and make the app from it yourself, see [below](#for-programmers).
 
-Some antivirus programs warn about auto clickers in general. Microsoft Defender found nothing in version 1.2.0 (28 December 2026).
+Some antivirus programs warn about auto clickers in general. At VirusTotal, 67 of 69 virus scanners found nothing in version 1.2.1, among them Microsoft Defender (28 December 2026, [see the result](https://www.virustotal.com/gui/file/e705ca1ebbc671f1b80ed03a81b26514d201c5fac089ff3c8272d94965ad944c)). Two warn: SecureAge and Trapmine. They also warn about [Microsoft's old Minesweeper](https://www.virustotal.com/gui/file/bcff89311d792f6428468e813ac6929a346a979f907071c302f418d128eaaf41), so I think it is a false alarm.
 
 ## Click and hold
 
@@ -75,7 +77,7 @@ Good to know:
 
 ## What is not tested
 
-The app was tested on one PC with Windows 11 and one screen. A Windows computer of GitHub ran all 76 checks without a failure (28 December 2026, see [Actions](../../actions)). Not tested yet: real games, more than one screen, Windows 10, programs that run as administrator, and locking the PC while the app is running. Tell me if you try one of these.
+The app was tested on one PC with Windows 11 and one screen. A Windows computer of GitHub ran all 78 checks without a failure (28 December 2026, see [Actions](../../actions)). Not tested yet: real games, more than one screen, Windows 10, programs that run as administrator, and locking the PC while the app is running. Tell me if you try one of these.
 
 ## A problem or an idea?
 
@@ -101,7 +103,7 @@ The code is C#. `source\build.cmd` makes `EncoreAutoClicker.exe` with the compil
 | `Settings.cs` | Saves your choices |
 | `Native.cs` | The list of Windows functions that the app uses |
 
-After that, `tests\run-tests.cmd` tests the app in about a minute and a half. The tests move the mouse and press real keys, so do not touch the PC while they run. They do not change your saved choices or your recording.
+After that, `tests\run-tests.cmd` tests the app in about two minutes. The tests move the mouse and press real keys, so do not touch the PC while they run. They do not change your saved choices or your recording.
 
 ## License
 
