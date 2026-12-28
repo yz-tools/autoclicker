@@ -33,7 +33,7 @@ namespace Autoclicker
     /// <summary>A recording: a list of steps that can be saved as a readable text file.</summary>
     public sealed class Recording
     {
-        private const string FirstLine = "Autoclicker recording 1";
+        private const string FirstLine = "Autoclicker recording 1"; // the name of version 1.1, so that older recordings still open
         private const int LongestFile = 50 * 1024 * 1024;
 
         public readonly List<Step> Steps = new List<Step>();
@@ -115,7 +115,7 @@ namespace Autoclicker
         {
             if (new FileInfo(path).Length > LongestFile) throw new FormatException("This file is too big for a recording.");
             string[] lines = File.ReadAllLines(path);
-            if (lines.Length == 0 || lines[0].Trim() != FirstLine) throw new FormatException("This file is not an Autoclicker recording.");
+            if (lines.Length == 0 || lines[0].Trim() != FirstLine) throw new FormatException("This file is not an Encore recording.");
 
             var r = new Recording { Screen = "" };
             double last = 0;

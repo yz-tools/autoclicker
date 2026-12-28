@@ -12,7 +12,10 @@ namespace Autoclicker
     /// </summary>
     public sealed class Settings
     {
-        /// <summary>The tests set AUTOCLICKER_DATA, so that they do not touch the choices and recording of the user.</summary>
+        /// <summary>
+        /// Still the folder of version 1.1, when the app was called Autoclicker, so that nobody loses choices or a recording.
+        /// The tests set AUTOCLICKER_DATA, so that they do not touch the ones of the user.
+        /// </summary>
         public static readonly string Folder = Environment.GetEnvironmentVariable("AUTOCLICKER_DATA")
             ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Autoclicker");
 

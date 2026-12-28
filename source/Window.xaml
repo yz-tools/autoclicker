@@ -1,6 +1,6 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Autoclicker" Width="720" SizeToContent="Height" ResizeMode="CanMinimize"
+        Title="Encore Auto Clicker" Width="720" SizeToContent="Height" ResizeMode="CanMinimize"
         WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="14"
         Background="{DynamicResource Back}" Foreground="{DynamicResource Ink}"
         UseLayoutRounding="True" InputMethod.IsInputMethodEnabled="False">

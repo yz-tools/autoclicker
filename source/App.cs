@@ -13,9 +13,9 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("Autoclicker")]
-[assembly: AssemblyProduct("Autoclicker")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyTitle("Encore Auto Clicker")]
+[assembly: AssemblyProduct("Encore Auto Clicker")]
+[assembly: AssemblyVersion("1.2.0.0")]
 [assembly: TargetFramework(".NETFramework,Version=v4.8")]
 
 namespace Autoclicker
@@ -26,12 +26,12 @@ namespace Autoclicker
         private static void Main()
         {
             bool first;
-            using (new Mutex(true, "Autoclicker.OneWindow", out first))
+            using (new Mutex(true, "EncoreAutoClicker.OneWindow", out first))
             {
                 if (!first)
                 {
                     // Already open: two copies would fight over the start/stop key.
-                    IntPtr other = Native.FindWindow(null, "Autoclicker");
+                    IntPtr other = Native.FindWindow(null, "Encore Auto Clicker");
                     if (other != IntPtr.Zero) { Native.ShowWindow(other, 9); Native.SetForegroundWindow(other); }
                     return;
                 }

@@ -9,7 +9,7 @@ namespace Autoclicker
 {
     /// <summary>
     /// Writes down what the user does with the mouse and the keyboard, in every window.
-    /// It only listens between Start and Stop. What happens in the Autoclicker window
+    /// It only listens between Start and Stop. What happens in the app's own window
     /// and the start/stop key itself are left out.
     /// </summary>
     public sealed class Recorder

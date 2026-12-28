@@ -21,7 +21,7 @@ namespace Autoclicker
 
         public int Count { get { return Thread.VolatileRead(ref count); } }
 
-        /// <summary>True while the job pauses because the Autoclicker window is in the way.</summary>
+        /// <summary>True while the job pauses because the app's own window is in the way.</summary>
         public bool Waiting { get { return waiting; } }
     }
 

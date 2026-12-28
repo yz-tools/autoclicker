@@ -12,7 +12,7 @@ namespace Autoclicker
     /// <summary>The tab "Record and repeat".</summary>
     internal sealed partial class MainWindow
     {
-        private const string FileKinds = "Autoclicker recording (*.txt)|*.txt";
+        private const string FileKinds = "Encore recording (*.txt)|*.txt";
         private static readonly string LastRecording = Path.Combine(Settings.Folder, "recording.txt");
 
         private Recorder recorder;     // set while recording
@@ -152,7 +152,7 @@ namespace Autoclicker
         private void DeleteRecording()
         {
             if (Busy || recording == null) return;
-            if (MessageBox.Show(Window, "Delete this recording? Copies that you made with \u201CSave as\u201D stay.", "Autoclicker",
+            if (MessageBox.Show(Window, "Delete this recording? Copies that you made with \u201CSave as\u201D stay.", "Encore Auto Clicker",
                                 MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
             problem = null;
             try

@@ -15,13 +15,13 @@ namespace Autoclicker
         public abstract void KeepDown(double msSinceDown);
 
         /// <summary>
-        /// False while the press would land in the Autoclicker window itself.
+        /// False while the press would land in the app's own window.
         /// Without this, the app would click its own Stop button.
         /// </summary>
         public abstract bool IsReady();
     }
 
-    /// <summary>Tells if a press would land in the Autoclicker window itself.</summary>
+    /// <summary>Tells if a press would land in the app's own window.</summary>
     internal static class OwnWindow
     {
         private static readonly uint OwnPid = (uint)Process.GetCurrentProcess().Id;
