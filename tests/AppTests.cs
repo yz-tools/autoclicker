@@ -10,7 +10,7 @@ using System.Windows.Automation;
 using System.Windows.Forms;
 using Autoclicker;
 
-// Starts the real Autoclicker.exe, uses its window like a person would, and checks what a second window receives.
+// Starts the real EncoreAutoClicker.exe, uses its window like a person would, and checks what a second window receives.
 internal static partial class AppTests
 {
     [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
@@ -47,8 +47,8 @@ internal static partial class AppTests
     {
         proc = Process.Start(exe);
         WaitFor(delegate { proc.Refresh(); return proc.MainWindowHandle != IntPtr.Zero; }, 8000);
-        app = proc.MainWindowHandle; win = AutomationElement.FromHandle(app);
-        var r = win.Current.BoundingRectangle;
+        app = proc.MainWindowHandle;
+        WaitFor(delegate { win = AutomationElement.FromHandle(app); return El("Go") != null; }, 5000); // a new window can still be empty
         Native.SetForegroundWindow(app); Thread.Sleep(400);
     }
     static void Pad(Action a) { pad.Invoke(a); Thread.Sleep(150); }
@@ -130,7 +130,8 @@ internal static partial class AppTests
         string data = Path.Combine(Path.GetTempPath(), "autoclicker-test-data");
         if (Directory.Exists(data)) Directory.Delete(data, true);
         Environment.SetEnvironmentVariable("AUTOCLICKER_DATA", data); // do not touch the choices of the user
-        if (Process.GetProcessesByName("Autoclicker").Length > 0) { Console.WriteLine("Close Autoclicker first."); return 1; }
+        foreach (string name in new[] { "EncoreAutoClicker", "Autoclicker" }) // the second is version 1.1, which uses F6 too
+            if (Process.GetProcessesByName(name).Length > 0) { Console.WriteLine("Close " + name + " first."); return 1; }
         Point before = Cursor.Position; pad = new Pad();
         pad.Shown += delegate
         {
@@ -138,7 +139,10 @@ internal static partial class AppTests
             new Thread(delegate()
             {
                 try { if (a.Length > 2 && a[2] == "record") TestRecordTab(); else TestClickTab(); } catch (Exception ex) { bad++; Console.WriteLine("FAIL  " + ex); }
-                finally { if (proc != null && !proc.HasExited) { proc.CloseMainWindow(); if (!proc.WaitForExit(3000)) proc.Kill(); } }
+                finally // no copy was open before the tests, so every copy that is open now belongs to them
+                {
+                    foreach (Process p in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(exe))) { p.CloseMainWindow(); if (!p.WaitForExit(3000)) p.Kill(); }
+                }
                 pad.Invoke((Action)pad.Close);
             }) { IsBackground = true }.Start();
         };

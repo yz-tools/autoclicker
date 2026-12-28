@@ -9,5 +9,5 @@ set SRC=..\source\Native.cs ..\source\Targets.cs ..\source\Runner.cs ..\source\R
 "%FW%\csc.exe" /nologo /out:"%OUT%\engine.exe" %SRC% EngineTests.cs || exit /b 1
 "%FW%\csc.exe" /nologo /out:"%OUT%\app.exe" /lib:"%FW%\WPF" /r:UIAutomationClient.dll /r:UIAutomationTypes.dll /r:WindowsBase.dll %SRC% AppTests.cs RecordTests.cs || exit /b 1
 "%OUT%\engine.exe" || exit /b 1
-"%OUT%\app.exe" "%~dp0..\Autoclicker.exe" "%OUT%" click || exit /b 1
-"%OUT%\app.exe" "%~dp0..\Autoclicker.exe" "%OUT%" record || exit /b 1
+"%OUT%\app.exe" "%~dp0..\EncoreAutoClicker.exe" "%OUT%" click || exit /b 1
+"%OUT%\app.exe" "%~dp0..\EncoreAutoClicker.exe" "%OUT%" record || exit /b 1

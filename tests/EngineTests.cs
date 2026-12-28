@@ -82,7 +82,7 @@ internal static class Tests
         Check("the script is readable", script == "Ctrl + Shift + Forward drag from 1, 2 to 100, 2 | Scroll left", script);
         Check("finds the mixes of Ctrl and Shift", r.ModifierMixes().SetEquals(new uint[] { 2, 6 }), "");
 
-        Check("refuses another kind of file", Problem("hello") == "This file is not an Autoclicker recording." && Problem() == "This file is not an Autoclicker recording.", "");
+        Check("refuses another kind of file", Problem("hello") == "This file is not an Encore recording." && Problem() == "This file is not an Encore recording.", "");
         Check("refuses an empty recording", Problem(head) == "This recording is empty.", "");
         foreach (string wrong in new[] { "x move 1 2", "5 move 1", "5 move 1 2 3", "5 jump 1 2", "5 0 1 2", "5 down top 1 2", "5 down 7 1 2", "-5 move 1 2", "5 keydown 999,1,0", "5 keydown", "99999999999 move 1 2", "5 move 1 99999999999" })
             Check("refuses \"" + wrong + "\"", Problem(head, "0 move 1 1", wrong) == "Line 3 of this recording is not right.", "");

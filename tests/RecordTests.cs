@@ -47,12 +47,27 @@ internal static partial class AppTests
     static List<string> ScriptLines() { return El("Script").FindAll(TreeScope.Children, Condition.TrueCondition).Cast<AutomationElement>().Select(e => e.Current.Name).ToList(); }
     static void Invoke(string id) { ((InvokePattern)El(id).GetCurrentPattern(InvokePattern.Pattern)).Invoke(); }
 
+    // What stands in the box for the file name in a window of Windows. Null as long as the box does not take keys.
+    static string FileName()
+    {
+        try
+        {
+            var e = AutomationElement.FocusedElement;
+            if (e == null || e.Current.ProcessId != proc.Id || e.Current.ClassName != "Edit") return null;
+            return ((ValuePattern)e.GetCurrentPattern(ValuePattern.Pattern)).Current.Value;
+        }
+        catch (ElementNotAvailableException) { return null; }
+    }
+
+    // Keys that come too early get lost. So Enter comes only when the whole name is there, or a file could land in another folder.
     static void InDialog(string id, string title, string path)
     {
         Native.SetForegroundWindow(app); ClickOn(id);
-        bool open = WaitFor(delegate { return Native.FindWindow(null, title) != IntPtr.Zero; }, 5000); Thread.Sleep(500);
-        if (!open) { Check(title, false, "the window did not open"); return; }
-        SendKeys.SendWait(path + "{ENTER}");
+        if (!WaitFor(delegate { return FileName() != null; }, 8000)) { Check(title, false, "the window did not open"); return; }
+        string keys = "{HOME}+{END}" + System.Text.RegularExpressions.Regex.Replace(path, @"[+^%~(){}\[\]]", "{$0}"); bool there = false;
+        for (int i = 0; i < 3 && !there; i++) { Thread.Sleep(300); SendKeys.SendWait(keys); there = WaitFor(delegate { return FileName() == path; }, 1500); }
+        if (!there) Check(title, false, "the file name did not arrive: " + FileName());
+        SendKeys.SendWait(there ? "{ENTER}" : "{ESC}{ESC}");
         WaitFor(delegate { return Native.FindWindow(null, title) == IntPtr.Zero; }, 5000); Thread.Sleep(300);
     }
 
@@ -121,11 +136,12 @@ internal static partial class AppTests
         string file = Path.Combine(Path.GetTempPath(), "autoclicker-test-data", "copy.txt"), broken = Path.Combine(Path.GetTempPath(), "autoclicker-test-data", "broken.txt");
         InDialog("RecordSave", "Save the recording", file);
         Check("Save as makes a file", File.Exists(file) && File.ReadAllLines(file)[0] == "Autoclicker recording 1", "");
-        ClickOn("RecordDelete"); Thread.Sleep(400); Tap(0x59); Thread.Sleep(200);
+        ClickOn("RecordDelete"); WaitFor(delegate { return Native.FindWindow("#32770", "Encore Auto Clicker") != IntPtr.Zero; }, 5000); Thread.Sleep(300);
+        Tap(0x59); Thread.Sleep(200);                          // Y for Yes
         Check("Delete asks and removes it", El("Script") == null && !File.Exists(Path.Combine(Path.GetTempPath(), "autoclicker-test-data", "recording.txt")), Status());
         File.WriteAllText(broken, "hello");
         InDialog("RecordOpen", "Open a recording", broken);
-        Check("a wrong file gives a message", Status() == "This file is not an Autoclicker recording.", Status());
+        Check("a wrong file gives a message", Status() == "This file is not an Encore recording.", Status());
         InDialog("RecordOpen", "Open a recording", file);
         Check("Open brings the recording back", El("Script") != null && ScriptLines().SequenceEqual(lines), Status());
 
