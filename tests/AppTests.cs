@@ -46,7 +46,8 @@ internal static partial class AppTests
     static void Open()
     {
         proc = Process.Start(exe);
-        WaitFor(delegate { proc.Refresh(); return proc.MainWindowHandle != IntPtr.Zero; }, 8000);
+        WaitFor(delegate { proc.Refresh(); return proc.HasExited || proc.MainWindowHandle != IntPtr.Zero; }, 8000);
+        if (proc.HasExited) throw new Exception("The app closed itself right after the start.");
         app = proc.MainWindowHandle;
         WaitFor(delegate { win = AutomationElement.FromHandle(app); return El("Go") != null; }, 5000); // a new window can still be empty
         Native.SetForegroundWindow(app); Thread.Sleep(400);
@@ -138,7 +139,7 @@ internal static partial class AppTests
             padHwnd = pad.Handle;
             new Thread(delegate()
             {
-                try { if (a.Length > 2 && a[2] == "record") TestRecordTab(); else TestClickTab(); } catch (Exception ex) { bad++; Console.WriteLine("FAIL  " + ex); }
+                try { if (a[2] == "record") TestRecordTab(); else if (a[2] == "neighbours") TestNeighbours(); else TestClickTab(); } catch (Exception ex) { bad++; Console.WriteLine("FAIL  " + ex); }
                 finally // no copy was open before the tests, so every copy that is open now belongs to them
                 {
                     foreach (Process p in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(exe))) { p.CloseMainWindow(); if (!p.WaitForExit(3000)) p.Kill(); }
