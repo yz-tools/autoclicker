@@ -23,6 +23,8 @@ If Smart App Control is on in your Windows 11, Windows can block the app complet
 
 It is made for Windows 11. Windows 10 (version 1903 or newer) should work too, but that is not tested.
 
+Did it start, or did Windows stop you? [Tell me](https://tally.so/r/RWRx2j). It takes a minute, and you need no account.
+
 ## Can you trust this app?
 
 It works with your mouse and your keyboard, so that is a fair question.
@@ -77,15 +79,17 @@ Good to know:
 
 ## What is not tested
 
-The app was tested on one PC with Windows 11 and one screen. A Windows computer of GitHub ran all 78 checks without a failure (28 December 2026, see [Actions](../../actions)). Not tested yet: real games, more than one screen, Windows 10, programs that run as administrator, and locking the PC while the app is running. Tell me if you try one of these.
+The app was tested on one PC with Windows 11 and one screen. A Windows computer of GitHub ran all 78 checks without a failure (28 December 2026, see [Actions](../../actions)). Not tested yet: real games, more than one screen, Windows 10, programs that run as administrator, and locking the PC while the app is running. [Tell me](https://tally.so/r/RWRx2j) if you try one of these.
 
 ## A problem or an idea?
 
-Tell me under [Issues](../../issues). Do not put a recording there if you typed something private in it, because everyone can read it.
+**[Give feedback](https://tally.so/r/RWRx2j)**: four short questions, and you need no account. Your answers are not public. I cannot write back, because I do not ask who you are.
+
+Do you want an answer? Then write to me under [Issues](../../issues). Everyone can read it there, so do not put a recording there if you typed something private in it.
 
 Did you find a security hole? Please [tell me in private](../../security/advisories/new), so that nobody can use it before I repair it.
 
-You need a GitHub account for both.
+For Issues and for security holes, you need a GitHub account.
 
 ## For programmers
 
