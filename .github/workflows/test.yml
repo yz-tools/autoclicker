@@ -1,0 +1,27 @@
+# Makes the app from the code on this page and tests it on a Windows computer of GitHub.
+# To start it: open the Actions tab of this page, click "Test" on the left, and then "Run workflow".
+name: Test
+
+on: workflow_dispatch
+
+permissions:
+  contents: read # the tests can read this page, and change nothing
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: cmd
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, made by GitHub
+        with:
+          persist-credentials: false
+
+      - name: Make the app
+        run: call source\build.cmd
+
+      - name: Test the app
+        run: call tests\run-tests.cmd
