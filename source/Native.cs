@@ -2,6 +2,9 @@ using System;
 using System.Runtime.InteropServices;
 using System.Text;
 
+// Take the functions below only from the folder of Windows, never from a file that lies next to the app.
+[assembly: DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+
 namespace Autoclicker
 {
     /// <summary>The Windows functions the app needs. No logic here.</summary>
@@ -127,5 +130,9 @@ namespace Autoclicker
 
         [DllImport("dwmapi.dll")]
         public static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
+
+        public const uint LOAD_LIBRARY_SEARCH_SYSTEM32 = 0x800;
+        [DllImport("kernel32.dll")]
+        public static extern bool SetDefaultDllDirectories(uint directories);
     }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.Versioning;
 using System.Threading;
 using System.Windows;
@@ -15,7 +16,7 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Encore Auto Clicker")]
 [assembly: AssemblyProduct("Encore Auto Clicker")]
-[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.2.1.0")]
 [assembly: TargetFramework(".NETFramework,Version=v4.8")]
 
 namespace Autoclicker
@@ -24,6 +25,15 @@ namespace Autoclicker
     {
         [STAThread]
         private static void Main()
+        {
+            // Windows and .NET look for their own parts next to the app first. In Downloads, a bad file could wait
+            // there with the right name. So from now on they only look in the folder of Windows.
+            Native.SetDefaultDllDirectories(Native.LOAD_LIBRARY_SEARCH_SYSTEM32);
+            Open();
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)] // or parts of the window are loaded before the line above runs
+        private static void Open()
         {
             bool first;
             using (new Mutex(true, "EncoreAutoClicker.OneWindow", out first))
