@@ -1,6 +1,6 @@
-# Autoclicker
+# Encore Auto Clicker
 
-**It clicks your mouse, presses or holds your keys, and repeats what you do.** A small free app for Windows. It is one file, there is nothing to install, and it works without the internet.
+**It clicks your mouse, presses or holds your keys, and repeats what you do.** A small free auto clicker, key presser and macro recorder for Windows. It is one file, there is nothing to install, and it works without the internet.
 
 <img src="pictures/click.png" width="420" alt="The tab Click and hold: the mouse clicks every 100 ms while Shift + W is held down"> <img src="pictures/record.png" width="420" alt="The tab Record and repeat: a recording shown as a list of steps, such as Left click at 640, 360">
 
@@ -13,7 +13,7 @@
 
 ## Start it
 
-1. Download `Autoclicker.exe` from the [download page](../../releases).
+1. Download `EncoreAutoClicker.exe` from the [download page](../../releases).
 2. Double-click it.
 
 Windows will probably say **"Windows protected your PC"**. It says that about new apps that are not signed, and this app is not signed. If you trust the app, click **More info** and then **Run anyway**. The next part helps you decide.
@@ -28,11 +28,11 @@ It works with your mouse and your keyboard, so that is a fair question.
 
 - It only listens to what you type in other windows **while you record**. You start that yourself, and the window shows it.
 - It does not use the internet.
-- It saves your choices and your last recording in `%APPDATA%\Autoclicker`, and nothing else, except the recordings that you save yourself.
+- It saves your choices and your last recording in `%APPDATA%\Autoclicker`, and nothing else, except the recordings that you save yourself. The folder still has the old name of the app.
 - It does not ask for administrator rights.
 - You can read all the code on this page, and make the app from it yourself, see [below](#for-programmers).
 
-Some antivirus programs warn about autoclickers in general. Microsoft Defender found nothing in version 1.1.0 (28 December 2026).
+Some antivirus programs warn about auto clickers in general. Microsoft Defender found nothing in version 1.2.0 (28 December 2026).
 
 ## Click and hold
 
@@ -43,7 +43,7 @@ Some antivirus programs warn about autoclickers in general. Microsoft Defender f
 5. Choose when it stops.
 6. Go to the window where it should work and press **F6**. Press **F6** again to stop.
 
-It clicks where your mouse is. It pauses while your mouse is over the Autoclicker window, so you can always go there and click Stop.
+It clicks where your mouse is. It pauses while your mouse is over the Encore window, so you can always go there and click Stop.
 
 You can also click the Start button. Then you have 3 seconds to go to the right place.
 
@@ -66,16 +66,16 @@ Good to know:
 
 | You see | Do this |
 |---|---|
-| Nothing happens in one program | That program may run as administrator. Close Autoclicker, right-click `Autoclicker.exe`, and choose "Run as administrator" |
+| Nothing happens in one program | That program may run as administrator. Close the app, right-click `EncoreAutoClicker.exe`, and choose "Run as administrator" |
 | F6 does something else in your program | Click on the key under **Start/stop key** and choose another one |
 | A key stays down after you ended the app in Task Manager | Press that key once |
 | The mouse does not turn the camera like in your recording | Many games read the mouse in another way. Clicks and keys should still work |
 
-**Many online games forbid autoclickers and can block your account.** Read the rules of the game first.
+**Many online games forbid auto clickers and can block your account.** Read the rules of the game first.
 
 ## What is not tested
 
-The app was tested on one PC with Windows 11 and one screen. Not tested yet: real games, more than one screen, Windows 10, programs that run as administrator, and locking the PC while the app is running. Tell me if you try one of these.
+The app was tested on one PC with Windows 11 and one screen. A Windows computer of GitHub ran all 76 checks without a failure (28 December 2026, see [Actions](../../actions)). Not tested yet: real games, more than one screen, Windows 10, programs that run as administrator, and locking the PC while the app is running. Tell me if you try one of these.
 
 ## A problem or an idea?
 
@@ -87,7 +87,7 @@ You need a GitHub account for both.
 
 ## For programmers
 
-The code is C#. `source\build.cmd` makes `Autoclicker.exe` with the compiler that is already in Windows, so you do not need Visual Studio.
+The code is C#. `source\build.cmd` makes `EncoreAutoClicker.exe` with the compiler that is already in Windows, so you do not need Visual Studio.
 
 | File in `source\` | What it does |
 |---|---|
