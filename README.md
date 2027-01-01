@@ -17,7 +17,7 @@
 2. Move it into a new folder of its own. In Downloads, it lies next to files from everywhere.
 3. Double-click it.
 
-Windows will probably say **"Windows protected your PC"**. It says that about new apps that are not signed, and this app is not signed. If you trust the app, click **More info** and then **Run anyway**. The next part helps you decide.
+Windows will probably say **"Windows protected your PC"**. It says that about new apps that are not signed, and this app is not signed. At first, you only see the button **Don't run**. If you trust the app, click **More info**, and the button **Run anyway** appears. The next part helps you decide.
 
 If Smart App Control is on in your Windows 11, Windows can block the app completely. Please do not switch that protection off only for this app.
 
